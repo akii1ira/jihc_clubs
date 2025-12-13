@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Клубов</title>
+</head>
+<body>
+    <h1>AI Помощник клубов</h1>
+    <textarea id="userMessage" rows="4" cols="50" placeholder="Напиши сообщение AI..."></textarea><br>
+    <button onclick="sendMessage()">Отправить</button>
+    <h2>Ответ AI:</h2>
+    <div id="aiReply"></div>
+
+    <script>
+        async function sendMessage() {
+            const message = document.getElementById("userMessage").value;
+            const response = await fetch("/api/ai", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({message})
+            });
+            const data = await response.json();
+            document.getElementById("aiReply").innerText = data.reply;
+        }
+    </script>
+</body>
+</html>

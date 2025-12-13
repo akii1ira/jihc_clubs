@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clubs Overview - JIHC Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <div class="header-left">
+                <div class="admin-logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#2563EB"/>
+                        <path d="M16 8L12 10V14L16 16L20 14V10L16 8Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 18L16 20L20 18" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 22L16 24L20 22" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <span class="admin-logo-text">JIHC Admin</span>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" class="nav-link active">Overview</a>
+                <a href="#" class="nav-link">Settings</a>
+            </nav>
+            <div class="header-right">
+                <div class="profile-picture">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=2563EB&color=fff" alt="Profile" class="profile-img">
+                </div>
+            </div>
+        </header>
+        
+        <main class="admin-main">
+            <div class="admin-page-header">
+                <h2 class="admin-page-title">Clubs Overview</h2>
+                <button class="create-club-btn" onclick="showCreateForm()">+ Create New Club</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Total Clubs</div>
+                    <div class="stat-value" id="total-clubs">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Active Members</div>
+                    <div class="stat-value" id="active-members">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pending Approvals</div>
+                    <div class="stat-value" id="pending-approvals">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Events This Month</div>
+                    <div class="stat-value" id="events-month">0</div>
+                </div>
+            </div>
+            
+            <div id="create-club-form" class="create-club-form" style="display: none;">
+                <div class="form-card">
+                    <h3 class="form-title">Create New Club</h3>
+                    <p class="form-subtitle">Fill in the details to register a new student organization.</p>
+                    <div class="form-group">
+                        <label for="clubName" class="form-label">Club Name</label>
+                        <input type="text" id="clubName" class="form-input" placeholder="Enter club name">
+                    </div>
+                    <div class="form-group">
+                        <label for="clubDescription" class="form-label">Description</label>
+                        <textarea id="clubDescription" class="form-textarea" placeholder="Enter club description" rows="4"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button class="form-button primary" onclick="createClub()">Create Club</button>
+                        <button class="form-button secondary" onclick="hideCreateForm()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="clubs-table-container">
+                <table class="clubs-table">
+                    <thead>
+                        <tr>
+                            <th>CLUB NAME</th>
+                            <th>CATEGORY</th>
+                            <th>MEMBERS</th>
+                            <th>STATUS</th>
+                            <th>CREATED</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminClubs">
+                        <!-- Clubs will be dynamically loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function showCreateForm() {
+            document.getElementById('create-club-form').style.display = 'block';
+        }
+        
+        function hideCreateForm() {
+            document.getElementById('create-club-form').style.display = 'none';
+            document.getElementById('clubName').value = '';
+            document.getElementById('clubDescription').value = '';
+        }
+    </script>
+</body>
+</html>

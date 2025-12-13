@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club - JIHC Clubs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/api.js"></script>
+    <script src="js/club.js" defer></script>
+</head>
+<body>
+    <div class="club-page-container">
+        <header class="club-header">
+            <div class="header-left">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#2563EB"/>
+                        <path d="M16 9L11 12V20L16 23L21 20V12L16 9Z" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 9V23" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="logo-text">Jihc Clubs</h1>
+            </div>
+            <div class="header-right">
+                <div class="profile-picture">
+                    <img src="https://ui-avatars.com/api/?name=User&background=2563EB&color=fff" alt="Profile" class="profile-img">
+                </div>
+            </div>
+        </header>
+        
+        <main class="club-main">
+            <div class="club-content">
+                <div class="club-main-section">
+                    <div id="club-info">
+                        <!-- Club info will be dynamically loaded here -->
+                    </div>
+                </div>
+                
+                <aside class="club-sidebar">
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Club Details</h3>
+                        <div class="detail-item">
+                            <svg class="detail-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2C5.58 2 2 5.58 2 10C2 14.42 5.58 18 10 18C14.42 18 18 14.42 18 10C18 5.58 14.42 2 10 2ZM10 16C6.69 16 4 13.31 4 10C4 6.69 6.69 4 10 4C13.31 4 16 6.69 16 10C16 13.31 13.31 16 10 16Z" fill="#6B7280"/>
+                                <path d="M10 5V10L13 12" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="detail-text">Tuesdays, 5:00 PM - 7:00 PM</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg class="detail-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M10 2C6.48 2 3.5 4.98 3.5 8.5C3.5 12.02 6.48 15 10 15C13.52 15 16.5 12.02 16.5 8.5C16.5 4.98 13.52 2 10 2ZM10 13.5C7.52 13.5 5.5 11.48 5.5 9C5.5 6.52 7.52 4.5 10 4.5C12.48 4.5 14.5 6.52 14.5 9C14.5 11.48 12.48 13.5 10 13.5Z" fill="#6B7280"/>
+                                <path d="M10 6V10L12.5 11.5" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span class="detail-text">Room 304, Tech Building</span>
+                        </div>
+                        <div class="detail-item">
+                            <svg class="detail-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M2 4H18V16H2V4Z" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 6L10 11L18 6" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <span class="detail-text">club@jihc.edu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-title">Club Officers</h3>
+                        <div class="officer-item">
+                            <img src="https://ui-avatars.com/api/?name=Sarah+Chen&background=2563EB&color=fff" alt="Sarah Chen" class="officer-avatar">
+                            <div class="officer-info">
+                                <div class="officer-name">Sarah Chen</div>
+                                <div class="officer-role">President</div>
+                            </div>
+                        </div>
+                        <div class="officer-item">
+                            <img src="https://ui-avatars.com/api/?name=Marcus+Johnson&background=2563EB&color=fff" alt="Marcus Johnson" class="officer-avatar">
+                            <div class="officer-info">
+                                <div class="officer-name">Marcus Johnson</div>
+                                <div class="officer-role">Vice President</div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
