@@ -102,12 +102,24 @@ func main() {
 
 	// Статика
 
+	// JS и CSS
 	mux.Handle("/js/", http.StripPrefix("/js/", http.FileServer(http.Dir("../frontend/js"))))
 	mux.Handle("/css/", http.StripPrefix("/css/", http.FileServer(http.Dir("../frontend/css"))))
 
+	// HTML
+	mux.Handle("/index.html", http.FileServer(http.Dir("../frontend")))
+	mux.Handle("/login.html", http.FileServer(http.Dir("../frontend")))
+	mux.Handle("/register.html", http.FileServer(http.Dir("../frontend")))
+	mux.Handle("/dashboard.html", http.FileServer(http.Dir("../frontend")))
+	mux.Handle("/admin.html", http.FileServer(http.Dir("../frontend")))
+	mux.Handle("/ai.html", http.FileServer(http.Dir("../frontend")))
+	mux.Handle("/club.html", http.FileServer(http.Dir("../frontend")))
+
+	// Корень отдаёт index.html
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFile(w, r, "../frontend/index.html")
 	})
+
 
 	// Оборачиваем CORS
 	handler := middleware.CORS(mux)
