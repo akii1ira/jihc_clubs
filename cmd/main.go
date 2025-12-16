@@ -101,7 +101,9 @@ func main() {
 
 
 	// Статика
-	mux.Handle("/", http.FileServer(http.Dir("../frontend")))
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, "../frontend/index.html")
+	})
 
 	// Оборачиваем CORS
 	handler := middleware.CORS(mux)
