@@ -16,7 +16,7 @@
 //     return res.json();
 // }
 
-const API = "http://localhost:8080";
+const API = "";
 
 async function request(url, method = "GET", body = null, auth = false) {
     let headers = { "Content-Type": "application/json" };

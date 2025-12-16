@@ -1,3 +1,4 @@
+const API_URL = "";
 document.addEventListener("DOMContentLoaded", () => {
     const clubInfo = document.getElementById("club-info");
 
@@ -11,7 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // 2. Загружаем данные клуба
-    fetch(`http://localhost:8080/clubs/${clubID}`, {
+    fetch(`${API_URL}/clubs/${clubID}`, {
         headers: {
             "Authorization": "Bearer " + localStorage.getItem("token")
         }
@@ -117,7 +118,7 @@ function joinClub(clubID) {
         return;
     }
 
-    fetch("http://localhost:8080/clubs/join", {
+    fetch(`${API_URL}/clubs/join`, {
         method: "POST",
         headers: {
             "Authorization": "Bearer " + token,

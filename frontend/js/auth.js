@@ -22,7 +22,7 @@
 
 //     if (res.message) location.href = "login.html";
 // }
-const API_URL = "http://localhost:8080";
+const API_URL = "";
 
 async function login() {
     const email = document.getElementById("email").value;
@@ -105,7 +105,7 @@ async function registerUser() {
     const password = document.getElementById("password").value.trim();
 
     try {
-        const res = await fetch("http://localhost:8080/register", {
+        const res = await fetch(API_URL + "/register", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, email, password })
