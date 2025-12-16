@@ -55,7 +55,7 @@ Regular users can:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/akii1ira/jihc_clubs.git
+git clone https://gitlab.com/akii1ira/jihc_clubs.git
 cd your-repo-name
 ```
 
