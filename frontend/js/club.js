@@ -1,4 +1,6 @@
-const API_URL = "";
+// Если на Render (не localhost), API идёт на тот же домен
+const API_URL = "https://jihc-club.onrender.com"; // твой Render URL
+
 document.addEventListener("DOMContentLoaded", () => {
     const clubInfo = document.getElementById("club-info");
 

@@ -22,14 +22,16 @@
 
 //     if (res.message) location.href = "login.html";
 // }
-const API_URL = "";
+// Если на Render (не localhost), API идёт на тот же домен
+const API_URL = "https://jihc-club.onrender.com"; // твой Render URL
+
 
 async function login() {
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
 
     try {
-        const res = await fetch(API_URL + "/login", {
+        const res = await fetch(`${API_URL}/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email, password })
@@ -105,7 +107,7 @@ async function registerUser() {
     const password = document.getElementById("password").value.trim();
 
     try {
-        const res = await fetch(API_URL + "/register", {
+        const res = await fetch(`${API_URL}/register`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, email, password })

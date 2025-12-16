@@ -16,7 +16,9 @@
 //     return res.json();
 // }
 
-const API = "";
+// Если на Render (не localhost), API идёт на тот же домен
+const API= "https://jihc-club.onrender.com"; // твой Render URL
+
 
 async function request(url, method = "GET", body = null, auth = false) {
     let headers = { "Content-Type": "application/json" };
