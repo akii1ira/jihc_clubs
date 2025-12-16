@@ -103,7 +103,11 @@ func main() {
 
 	// Оборачиваем CORS
 	handler := middleware.CORS(mux)
+	port := os.Getenv("PORT")
+    if port == "" {
+        port = "8080" // fallback для локального запуска
+    }
 
-	log.Println("Server running on :8080")
-	log.Fatal(http.ListenAndServe(":8080", handler))
+    log.Println("Server running on port:", port)
+    log.Fatal(http.ListenAndServe(":"+port, handler))
 }
