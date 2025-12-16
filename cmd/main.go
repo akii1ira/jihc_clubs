@@ -44,6 +44,8 @@ import (
 	"jihc_clubs/internal/middleware"
 	"jihc_clubs/pkg/db"
 	"strconv"
+
+	"os"
 )
 
 func main() {
