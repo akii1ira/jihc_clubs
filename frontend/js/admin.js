@@ -61,14 +61,15 @@ async function loadAdminClubs() {
         document.getElementById("events-month").textContent = "18"; // Placeholder
 
         clubs.forEach(c => {
-            let row = document.createElement("tr");
+            let row = document.createElement("tr");//вот тут добавляются клубы в таблицу
             
             const firstLetter = c.name.charAt(0).toUpperCase();
             const colors = ["#3B82F6", "#8B5CF6", "#F59E0B", "#10B981", "#EF4444"];
             const colorIndex = firstLetter.charCodeAt(0) % colors.length;
             const badgeColor = colors[colorIndex];
             
-            const status = c.status === "active" ? "Active" : "Pending";
+            const status = "Active";
+
             const statusClass = status === "Active" ? "status-badge active" : "status-badge pending";
             
             const createdDate = c.created_at ? new Date(c.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : "N/A";
@@ -103,11 +104,15 @@ async function loadAdminClubs() {
                                     <path d="M13.3333 4L6 11.3333L2.66667 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </button>
-                            <button class="action-btn reject" onclick="rejectClub(${c.id})" title="Reject">
-                                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                                    <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </button>
+                            // <button class="action-btn reject" onclick="rejectClub(${c.id})" title="Reject">
+                            //     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                            //         <path d="M12 4L4 12M4 4L12 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            //     </svg>
+                            // </button>
+                            <td>
+                                <button onclick="deleteClub(${c.id})">🗑 Delete</button>
+                            </td>
+
                         `}
                     </div>
                 </td>
@@ -122,8 +127,9 @@ async function loadAdminClubs() {
 function editClub(id) {
     alert("Edit club " + id + " - Feature not implemented");
 }
-
 function deleteClub(id) {
+    console.log("DELETE club id =", id);
+
     if (confirm("Are you sure you want to delete this club?")) {
         request(`/clubs/${id}`, "DELETE", null, true)
             .then(() => {
@@ -134,15 +140,16 @@ function deleteClub(id) {
     }
 }
 
+
 function approveClub(id) {
     alert("Approve club " + id + " - Feature not implemented");
 }
 
-function rejectClub(id) {
-    if (confirm("Are you sure you want to reject this club?")) {
-        alert("Club rejected");
-        loadAdminClubs();
-    }
-}
+// function rejectClub(id) {
+//     if (confirm("Are you sure you want to reject this club?")) {
+//         alert("Club rejected");
+//         loadAdminClubs();
+//     }
+// }
 
 loadAdminClubs();

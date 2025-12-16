@@ -108,9 +108,6 @@ import (
 	"net/http"
 	"context"
 	"jihc_clubs/internal/utils"
-	  // <-- добавь это
-    "strconv" 
-	"fmt"
 )
 
 type Club struct {
@@ -204,27 +201,23 @@ func (h *ClubHandler) JoinClub(w http.ResponseWriter, r *http.Request) {
         "message": "Joined club successfully!",
     })
 }
-func (h *ClubHandler) GetClubByID(w http.ResponseWriter, r *http.Request) {
-    fmt.Println("GetClubByID called:", r.URL.Path) // debug
 
-    path := r.URL.Path[len("/clubs/"):] // everything after /clubs/
-    id, err := strconv.Atoi(path)
-
-    if err != nil {
-        http.Error(w, "Invalid ID", http.StatusBadRequest)
-        return
-    }
-
+func (h *ClubHandler) GetClubByIDWithID(w http.ResponseWriter, r *http.Request, id int) {
     var club Club
-    err = h.DB.QueryRow(
-        "SELECT id, name, description FROM clubs WHERE id = ?",
-        id,
-    ).Scan(&club.ID, &club.Name, &club.Description)
-
+    err := h.DB.QueryRow("SELECT id, name, description FROM clubs WHERE id = ?", id).
+        Scan(&club.ID, &club.Name, &club.Description)
     if err != nil {
         http.Error(w, "Club not found", http.StatusNotFound)
         return
     }
-
     json.NewEncoder(w).Encode(club)
+}
+
+func (h *ClubHandler) DeleteClubWithID(w http.ResponseWriter, r *http.Request, id int) {
+    _, err := h.DB.Exec("DELETE FROM clubs WHERE id = ?", id)
+    if err != nil {
+        http.Error(w, "DB error", http.StatusInternalServerError)
+        return
+    }
+    json.NewEncoder(w).Encode(map[string]string{"message": "Club deleted successfully"})
 }

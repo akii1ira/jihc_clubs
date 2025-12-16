@@ -34,6 +34,7 @@
 // }
 
 
+
 package main
 
 import (
@@ -42,6 +43,7 @@ import (
 	"jihc_clubs/internal/handlers"
 	"jihc_clubs/internal/middleware"
 	"jihc_clubs/pkg/db"
+	"strconv"
 )
 
 func main() {
@@ -63,10 +65,38 @@ func main() {
 	// --- CLUBS ---
 
 	mux.HandleFunc("/clubs", middleware.RequireAuth(clubHandler.GetClubs))       // /clubs
-	mux.HandleFunc("/clubs/", middleware.RequireAuth(clubHandler.GetClubByID)) // /clubs/4
+	// mux.HandleFunc("/clubs/", middleware.RequireAuth(clubHandler.GetClubByID)) // /clubs/4
 
 	mux.HandleFunc("/clubs/create", middleware.RequireAdmin(clubHandler.CreateClub))
 	mux.HandleFunc("/clubs/join", middleware.RequireAuth(clubHandler.JoinClub))
+	mux.HandleFunc("/clubs/", func(w http.ResponseWriter, r *http.Request) {
+		// получаем ID
+		path := r.URL.Path[len("/clubs/"):]
+		if path == "" {
+			http.Error(w, "Club ID required", http.StatusBadRequest)
+			return
+		}
+		id, err := strconv.Atoi(path)
+		if err != nil {
+			http.Error(w, "Invalid club ID", http.StatusBadRequest)
+			return
+		}
+
+		switch r.Method {
+		case http.MethodGet:
+			middleware.RequireAuth(func(w http.ResponseWriter, r *http.Request) {
+				clubHandler.GetClubByIDWithID(w, r, id) 
+			})(w, r)
+		case http.MethodDelete:
+			middleware.RequireAdmin(func(w http.ResponseWriter, r *http.Request) {
+				clubHandler.DeleteClubWithID(w, r, id) 
+			})(w, r)
+		default:
+			w.WriteHeader(http.StatusMethodNotAllowed)
+		}
+	})
+
+
 
 	// Статика
 	mux.Handle("/", http.FileServer(http.Dir("./frontend")))

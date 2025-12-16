@@ -22,7 +22,6 @@
 
 //     if (res.message) location.href = "login.html";
 // }
-
 const API_URL = "http://localhost:8080";
 
 async function login() {
@@ -43,7 +42,7 @@ async function login() {
             return;
         }
 
-       localStorage.setItem("token", data.token);
+        localStorage.setItem("token", data.token);
         localStorage.setItem("role", data.role);
         localStorage.setItem("userID", data.id);
 
@@ -58,23 +57,65 @@ async function login() {
         alert("Ошибка входа: " + e.message);
     }
 }
+// async function registerUser() {
+//     const name = document.getElementById("name").value.trim();
+//     const email = document.getElementById("email").value.trim();
+//     const password = document.getElementById("password").value;
 
+//     // Валидация email
+//     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+//         alert("Введите корректный email");
+//         return;
+//     }
+
+//     if (password.length < 6) {
+//         alert("Пароль должен быть минимум 6 символов");
+//         return;
+//     }
+
+//     let res; // объявляем переменную заранее
+//     try {
+//         console.log("Register data:", {name, email, password});
+//         res = await fetch(API_URL + "/register", {
+//             method: "POST",
+//             headers: { "Content-Type": "application/json" },
+//             body: JSON.stringify({ name, email, password })
+//         });
+
+//         const data = await res.json();
+//         console.log("Server response:", data);
+//         console.log("Status:", res.status);
+//         console.log("Response body:", data);
+
+//         if (!res.ok) {
+//             alert(data.error || "Ошибка регистрации");
+//             return;
+//         }
+
+//         alert("Успешная регистрация!");
+//         location.href = "login.html";
+
+//     } catch (e) {
+//         alert("Ошибка регистрации: " + e.message);
+//     }
+// }
 async function registerUser() {
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
 
     try {
-        const res = await fetch(API_URL + "/register", {
+        const res = await fetch("http://localhost:8080/register", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, email, password })
         });
 
-        const data = await res.json();
+        const text = await res.text();
+        console.log("Server response:", text);
 
         if (!res.ok) {
-            alert(data.error || "Ошибка регистрации");
+            alert(text);
             return;
         }
 
@@ -82,6 +123,7 @@ async function registerUser() {
         location.href = "login.html";
 
     } catch (e) {
+        console.error(e);
         alert("Ошибка регистрации: " + e.message);
     }
 }

@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-var jwtSecret = []byte("MY_SECRET_KEY") // поменяешь потом
+var jwtSecret = []byte("MY_SECRET_KEY") 
 
 type AuthHandler struct {
 	DB *sql.DB

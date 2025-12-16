@@ -1,27 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>AI Клубов</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chat Test</title>
 </head>
 <body>
-    <h1>AI Помощник клубов</h1>
-    <textarea id="userMessage" rows="4" cols="50" placeholder="Напиши сообщение AI..."></textarea><br>
-    <button onclick="sendMessage()">Отправить</button>
-    <h2>Ответ AI:</h2>
-    <div id="aiReply"></div>
+<h1>AI Chat</h1>
+<input id="message" placeholder="Напиши что-нибудь">
+<button onclick="sendMessage()">Отправить</button>
+<div id="chat"></div>
 
-    <script>
-        async function sendMessage() {
-            const message = document.getElementById("userMessage").value;
-            const response = await fetch("/api/ai", {
-                method: "POST",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({message})
-            });
-            const data = await response.json();
-            document.getElementById("aiReply").innerText = data.reply;
-        }
-    </script>
+<script>
+async function sendMessage() {
+    const msg = document.getElementById("message").value;
+
+    const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+    });
+
+    const data = await res.json();
+
+    const chatDiv = document.getElementById("chat");
+    chatDiv.innerHTML += "<p><b>Ты:</b> " + msg + "</p>";
+    chatDiv.innerHTML += "<p><b>AI:</b> " + data.reply + "</p>";
+
+    document.getElementById("message").value = "";
+}
+</script>
+
+
+</script>
 </body>
 </html>
