@@ -32,14 +32,106 @@ type LoginRequest struct {
 	Password string `json:"password"`
 }
 
+// func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
+// 	if r.Method != http.MethodPost {
+// 		w.WriteHeader(http.StatusMethodNotAllowed)
+// 		json.NewEncoder(w).Encode(map[string]string{"error": "Method not allowed"})
+// 		return
+// 	}
+
+// 	var req RegisterRequest
+// 	json.NewDecoder(r.Body).Decode(&req)
+
+// 	// Хэшируем пароль
+// 	hashed, _ := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
+
+// 	_, err := h.DB.Exec(
+// 		"INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, 'student')",
+// 		req.Name, req.Email, string(hashed),
+// 	)
+// 	if err != nil {
+// 		http.Error(w, "User already exists", http.StatusBadRequest)
+// 		return
+// 	}
+
+// 	w.Write([]byte("User registered"))
+// }
+
+
+
+
+
+
+
+
+
+// func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
+// 	if r.Method != http.MethodPost {
+// 		w.WriteHeader(http.StatusMethodNotAllowed)
+// 		return
+// 	}
+
+// 	var req LoginRequest
+// 	json.NewDecoder(r.Body).Decode(&req)
+
+// 	var (
+// 		id       int
+// 		name     string
+// 		password string
+// 		role     string
+// 	)
+
+// 	err := h.DB.QueryRow(
+// 		"SELECT id, name, password, role FROM users WHERE email = ?",
+// 		req.Email,
+// 	).Scan(&id, &name, &password, &role)
+
+// 	if err != nil {
+// 		http.Error(w, "Invalid email or password", http.StatusUnauthorized)
+// 		return
+// 	}
+
+// 	if bcrypt.CompareHashAndPassword([]byte(password), []byte(req.Password)) != nil {
+// 		http.Error(w, "Wrong password", http.StatusUnauthorized)
+// 		return
+// 	}
+
+// 	// Создаём токен
+// 	claims := jwt.MapClaims{
+// 		"id":   id,
+// 		"role": role,
+// 		"exp":  time.Now().Add(24 * time.Hour).Unix(),
+// 	}
+
+// 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+// 	tokenString, _ := token.SignedString(jwtSecret)
+
+// 	// json.NewEncoder(w).Encode(map[string]string{
+// 	// 	"token": tokenString,
+// 	// })
+// 	json.NewEncoder(w).Encode(map[string]interface{}{
+// 		"token": tokenString,
+// 		"id":    id,
+// 		"role":  role,
+// 		"name":  name,
+// 	})
+
+// }
+
+
 func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Method not allowed"})
 		return
 	}
 
 	var req RegisterRequest
-	json.NewDecoder(r.Body).Decode(&req)
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Invalid request"})
+		return
+	}
 
 	// Хэшируем пароль
 	hashed, _ := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
@@ -49,36 +141,31 @@ func (h *AuthHandler) Register(w http.ResponseWriter, r *http.Request) {
 		req.Name, req.Email, string(hashed),
 	)
 	if err != nil {
-		http.Error(w, "User already exists", http.StatusBadRequest)
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": "User already exists"})
 		return
 	}
 
-	w.Write([]byte("User registered"))
+	w.WriteHeader(http.StatusCreated)
+	json.NewEncoder(w).Encode(map[string]string{"message": "User registered"})
 }
-
-
-
-
-
-
-
-
 
 func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		w.WriteHeader(http.StatusMethodNotAllowed)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Method not allowed"})
 		return
 	}
 
 	var req LoginRequest
-	json.NewDecoder(r.Body).Decode(&req)
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Invalid request"})
+		return
+	}
 
-	var (
-		id       int
-		name     string
-		password string
-		role     string
-	)
+	var id int
+	var name, password, role string
 
 	err := h.DB.QueryRow(
 		"SELECT id, name, password, role FROM users WHERE email = ?",
@@ -86,16 +173,18 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	).Scan(&id, &name, &password, &role)
 
 	if err != nil {
-		http.Error(w, "Invalid email or password", http.StatusUnauthorized)
+		w.WriteHeader(http.StatusUnauthorized)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Invalid email or password"})
 		return
 	}
 
 	if bcrypt.CompareHashAndPassword([]byte(password), []byte(req.Password)) != nil {
-		http.Error(w, "Wrong password", http.StatusUnauthorized)
+		w.WriteHeader(http.StatusUnauthorized)
+		json.NewEncoder(w).Encode(map[string]string{"error": "Wrong password"})
 		return
 	}
 
-	// Создаём токен
+	// Создаем токен
 	claims := jwt.MapClaims{
 		"id":   id,
 		"role": role,
@@ -105,14 +194,10 @@ func (h *AuthHandler) Login(w http.ResponseWriter, r *http.Request) {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
 	tokenString, _ := token.SignedString(jwtSecret)
 
-	// json.NewEncoder(w).Encode(map[string]string{
-	// 	"token": tokenString,
-	// })
 	json.NewEncoder(w).Encode(map[string]interface{}{
 		"token": tokenString,
 		"id":    id,
 		"role":  role,
 		"name":  name,
 	})
-
 }
